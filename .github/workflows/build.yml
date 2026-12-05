@@ -14,8 +14,15 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v4
 
+    - name: Force install correct Build-Tools
+      run: |
+        export PATH=$PATH:~/.local/bin
+        # Принудительно указываем Buildozer'у скачать нормальную версию
+        ~/.buildozer/android/platform/android-sdk/tools/bin/sdkmanager "build-tools;33.0.2" "platforms;android-33"
+
     - name: Build with Buildozer
       run: |
+        export PATH=$PATH:~/.local/bin
         buildozer android debug
 
     - name: Upload APK
